@@ -18,7 +18,7 @@ export function Card<T extends ElementType = "article">({
 
   return (
     <Component
-      className={`rounded-xl border border-border bg-card ${interactive ? "transition-colors hover:border-accent/50" : ""} ${className}`}
+      className={`rounded-xl border border-border bg-card ${interactive ? "card-lift" : ""} ${className}`}
       {...props}
     >
       {children}

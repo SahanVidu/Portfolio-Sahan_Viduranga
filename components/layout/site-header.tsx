@@ -3,23 +3,22 @@ import { MobileNavigation } from "@/components/layout/mobile-navigation";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 const navigation = [
-  { label: "Work", href: "#work" },
+  { label: "Projects", href: "#projects" },
   { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
 ] as const;
 
 export function SiteHeader() {
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-border/80 bg-background/85 backdrop-blur-xl">
+    <header className="hero-header fixed inset-x-0 top-0 z-40 border-b">
       <Container className="flex h-16 items-center justify-between">
         <a
           href="#top"
-          className="focus-ring flex items-center gap-2 rounded-md text-sm font-semibold"
+          className="focus-ring flex items-center gap-2 rounded-md text-sm font-semibold tracking-wide text-white"
           aria-label="Back to top"
         >
-          <span className="grid size-8 place-items-center rounded-lg bg-accent text-xs text-white">
-            SE
-          </span>
-          <span className="hidden sm:inline">Portfolio</span>
+          <span>Portfolio</span>
+          <span className="size-1 rounded-full bg-indigo-400" aria-hidden="true" />
         </a>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
@@ -27,7 +26,7 @@ export function SiteHeader() {
             <a
               key={item.href}
               href={item.href}
-              className="focus-ring rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:bg-card hover:text-foreground"
+              className="focus-ring rounded-lg px-3 py-2 text-sm text-white/70 transition-colors hover:bg-white/10 hover:text-white"
             >
               {item.label}
             </a>
