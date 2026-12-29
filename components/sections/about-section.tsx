@@ -1,6 +1,7 @@
 import { Braces, Cpu, GraduationCap, Smartphone } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { Card } from "@/components/ui/card";
+import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { profile } from "@/data/profile";
 
@@ -15,10 +16,13 @@ export function AboutSection() {
     <section id="about" className="border-b border-border py-20 sm:py-28">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr]">
-          <SectionHeading
-            eyebrow="01 / About"
-            title="Engineering with a broad and practical perspective."
-          />
+          <Reveal>
+            <SectionHeading
+              eyebrow="01 / About"
+              title="Engineering with a broad and practical perspective."
+            />
+          </Reveal>
+          <Reveal delay={0.08}>
           <div>
             <p className="max-w-3xl text-lg leading-8 text-muted">
               I am a {profile.role.toLowerCase()} at {profile.institution} ({profile.institutionShort}),
@@ -26,11 +30,13 @@ export function AboutSection() {
               software across web, mobile and intelligent systems.
             </p>
             <div className="mt-8 grid gap-3 sm:grid-cols-3">
-              {focusAreas.map(({ icon: Icon, label }) => (
-                <Card key={label} className="p-5">
+              {focusAreas.map(({ icon: Icon, label }, index) => (
+                <Reveal key={label} delay={index * 0.06} y={12}>
+                <Card className="card-lift h-full p-5">
                   <Icon className="size-5 text-accent" aria-hidden="true" />
                   <p className="mt-5 text-sm font-medium">{label}</p>
                 </Card>
+                </Reveal>
               ))}
             </div>
             <Card className="mt-3 p-5 sm:flex sm:items-start sm:gap-4">
@@ -41,6 +47,7 @@ export function AboutSection() {
               </p>
             </Card>
           </div>
+          </Reveal>
         </div>
       </Container>
     </section>

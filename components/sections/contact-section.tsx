@@ -4,6 +4,7 @@ import { Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/layout/container";
+import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 export function ContactSection() {
@@ -11,12 +12,15 @@ export function ContactSection() {
     <section id="contact" className="py-20 sm:py-28">
       <Container>
         <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr]">
-          <SectionHeading
-            eyebrow="06 / Contact"
-            title="Let&apos;s start a conversation."
-            description="Professional contact details and direct social links can be connected when they are provided."
-          />
-          <Card className="p-5 sm:p-7">
+          <Reveal>
+            <SectionHeading
+              eyebrow="06 / Contact"
+              title="Let&apos;s start a conversation."
+              description="Professional contact details and direct social links can be connected when they are provided."
+            />
+          </Reveal>
+          <Reveal delay={0.08}>
+          <Card className="card-lift p-5 sm:p-7">
             <form
               className="grid gap-5"
               onSubmit={(event) => event.preventDefault()}
@@ -62,6 +66,7 @@ export function ContactSection() {
               </p>
             </form>
           </Card>
+          </Reveal>
         </div>
       </Container>
     </section>

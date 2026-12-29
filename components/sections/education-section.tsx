@@ -1,18 +1,22 @@
 import { Award, BookOpen, BriefcaseBusiness } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { Card } from "@/components/ui/card";
+import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 export function EducationAndExperienceSection() {
   return (
     <section id="education" className="border-b border-border py-20 sm:py-28">
       <Container>
-        <SectionHeading
-          eyebrow="04 / Education"
-          title="Academic foundation and continued growth."
-        />
+        <Reveal>
+          <SectionHeading
+            eyebrow="04 / Education"
+            title="Academic foundation and continued growth."
+          />
+        </Reveal>
         <div className="mt-12 grid gap-4 lg:grid-cols-3">
-          <Card className="p-6 lg:col-span-2">
+          <Reveal className="lg:col-span-2">
+          <Card className="card-lift h-full p-6">
             <div className="flex items-start gap-4">
               <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent">
                 <BookOpen size={18} />
@@ -30,8 +34,10 @@ export function EducationAndExperienceSection() {
               </div>
             </div>
           </Card>
+          </Reveal>
 
-          <Card className="p-6">
+          <Reveal delay={0.07}>
+          <Card className="card-lift h-full p-6">
             <div className="flex items-start gap-4">
               <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent">
                 <Award size={18} />
@@ -47,8 +53,10 @@ export function EducationAndExperienceSection() {
               </div>
             </div>
           </Card>
+          </Reveal>
 
-          <Card className="p-6 lg:col-span-3">
+          <Reveal className="lg:col-span-3">
+          <Card className="card-lift p-6">
             <div className="flex items-start gap-4">
               <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent">
                 <BriefcaseBusiness size={18} />
@@ -67,6 +75,7 @@ export function EducationAndExperienceSection() {
               </div>
             </div>
           </Card>
+          </Reveal>
         </div>
       </Container>
     </section>

@@ -20,7 +20,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="focus-ring grid size-9 place-items-center rounded-lg text-muted transition-colors hover:bg-card hover:text-foreground"
+      className="focus-ring grid size-10 place-items-center rounded-full border border-white/20 bg-white/[0.06] text-white/80 transition-colors hover:bg-white/15 hover:text-white"
       aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
     >
       {isDark ? <Sun size={16} /> : <Moon size={16} />}
