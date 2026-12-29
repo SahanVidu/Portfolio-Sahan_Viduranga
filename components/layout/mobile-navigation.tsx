@@ -47,7 +47,7 @@ export function MobileNavigation({ navigation }: MobileNavigationProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.16, ease: "easeOut" }}
-            className="absolute inset-x-4 top-[72px] rounded-xl border border-border bg-surface p-2 shadow-2xl shadow-black/10"
+            className="mobile-nav-panel absolute inset-x-4 top-[72px] rounded-xl border p-2 shadow-2xl"
             aria-label="Mobile navigation"
           >
             {navigation.map((item) => (
@@ -55,13 +55,13 @@ export function MobileNavigation({ navigation }: MobileNavigationProps) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="focus-ring block rounded-lg px-4 py-3 text-sm text-muted transition-colors hover:bg-card hover:text-foreground"
+                className="focus-ring block rounded-lg px-4 py-3 text-sm text-white/70 transition-colors hover:bg-white/10 hover:text-white"
               >
                 {item.label}
               </a>
             ))}
-            <div className="mt-1 flex items-center justify-between border-t border-border px-2 pt-2">
-              <span className="text-sm text-muted">Theme</span>
+            <div className="mt-1 flex items-center justify-between border-t border-white/10 px-2 pt-2">
+              <span className="text-sm text-white/60">Theme</span>
               <ThemeToggle />
             </div>
           </motion.nav>

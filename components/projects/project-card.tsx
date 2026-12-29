@@ -11,8 +11,8 @@ type ProjectCardProps = {
 export function ProjectCard({ project, index }: ProjectCardProps) {
   const content = (
     <>
-      <div className="relative h-44 overflow-hidden rounded-t-[11px] bg-surface sm:h-52">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,var(--accent),transparent_28%),linear-gradient(135deg,var(--surface),var(--card))] opacity-90" />
+      <div className="project-artwork relative h-44 overflow-hidden rounded-t-[11px] bg-surface sm:h-52">
+        <div className="project-artwork-glow absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,var(--accent),transparent_28%),linear-gradient(135deg,var(--surface),var(--card))] opacity-90" />
         <span className="absolute left-5 top-5 font-mono text-xs text-muted">
           {String(index + 1).padStart(2, "0")}
         </span>

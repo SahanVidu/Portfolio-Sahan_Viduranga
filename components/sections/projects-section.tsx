@@ -6,7 +6,7 @@ import { featuredProjects } from "@/data/projects";
 
 export function ProjectsSection() {
   return (
-    <section id="projects" className="border-b border-border py-20 sm:py-28">
+    <section id="projects" className="content-section section-projects">
       <Container>
         <Reveal>
           <SectionHeading
