@@ -31,9 +31,11 @@ Avoid adding dependencies unless they materially reduce implementation complexit
 
 ## Design Direction
 
-- Premium, restrained, and editorial.
-- Warm neutral backgrounds, dark text, thin borders, generous whitespace.
-- Lime accent used sparingly for status and focus details.
+- Premium, restrained, recruiter-focused, and editorial.
+- Light theme: background `#FAFAFA`, surface `#FFFFFF`, card `#F4F4F5`, primary `#18181B`, secondary `#71717A`, accent `#4F46E5`.
+- Dark theme: background `#09090B`, surface `#111114`, card `#18181B`, primary `#FAFAFA`, secondary `#A1A1AA`, accent `#6366F1`.
+- Implement themes with CSS variables and Tailwind-compatible tokens under `@theme inline`.
+- Thin borders, generous whitespace, compact corners, and clear typographic hierarchy.
 - Strong typographic hierarchy with balanced headlines.
 - Subtle motion that respects `prefers-reduced-motion`.
 - Responsive behavior that remains usable from mobile through desktop.
