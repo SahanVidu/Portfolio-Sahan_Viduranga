@@ -1,23 +1,45 @@
+import { Braces, Cpu, GraduationCap, Smartphone } from "lucide-react";
 import { Container } from "@/components/layout/container";
+import { Card } from "@/components/ui/card";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { profile } from "@/data/profile";
+
+const focusAreas = [
+  { icon: Braces, label: "Full-stack development" },
+  { icon: Smartphone, label: "Mobile development" },
+  { icon: Cpu, label: "AI/ML and intelligent systems" },
+] as const;
 
 export function AboutSection() {
   return (
-    <section id="about" className="py-24 sm:py-32">
+    <section id="about" className="border-b border-border py-20 sm:py-28">
       <Container>
-        <div className="grid gap-12 md:grid-cols-[0.42fr_1fr]">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">
-            02 / About
-          </p>
+        <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr]">
+          <SectionHeading
+            eyebrow="01 / About"
+            title="Engineering with a broad and practical perspective."
+          />
           <div>
-            <h2 className="display-title max-w-3xl text-4xl font-semibold leading-tight sm:text-6xl">
-              Building strong fundamentals,
-              <span className="text-muted"> one thoughtful product at a time.</span>
-            </h2>
-            <p className="mt-8 max-w-2xl text-base leading-7 text-muted sm:text-lg">
-              I am a Software Engineering undergraduate focused on creating accessible,
-              maintainable, and engaging digital experiences. My work combines
-              engineering discipline with a considered approach to interface design.
+            <p className="max-w-3xl text-lg leading-8 text-muted">
+              I am a {profile.role.toLowerCase()} at {profile.institution} ({profile.institutionShort}),
+              based in {profile.location}. I am interested in building thoughtful
+              software across web, mobile and intelligent systems.
             </p>
+            <div className="mt-8 grid gap-3 sm:grid-cols-3">
+              {focusAreas.map(({ icon: Icon, label }) => (
+                <Card key={label} className="p-5">
+                  <Icon className="size-5 text-accent" aria-hidden="true" />
+                  <p className="mt-5 text-sm font-medium">{label}</p>
+                </Card>
+              ))}
+            </div>
+            <Card className="mt-3 p-5 sm:flex sm:items-start sm:gap-4">
+              <GraduationCap className="size-5 shrink-0 text-accent" aria-hidden="true" />
+              <p className="mt-4 text-sm leading-6 text-muted sm:mt-0">
+                Engineering approach: combine structured problem-solving, maintainable
+                architecture and careful attention to usable interfaces.
+              </p>
+            </Card>
           </div>
         </div>
       </Container>

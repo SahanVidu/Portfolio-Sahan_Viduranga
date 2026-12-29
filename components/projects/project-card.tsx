@@ -1,4 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { TechnologyBadge } from "@/components/ui/technology-badge";
 import type { Project } from "@/types/project";
 
 type ProjectCardProps = {
@@ -7,41 +9,48 @@ type ProjectCardProps = {
 };
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
-  return (
-    <article className="group rounded-[28px] border border-line bg-surface p-3 transition-transform duration-300 hover:-translate-y-1">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-foreground/[0.06]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,var(--accent),transparent_28%),linear-gradient(135deg,var(--surface),transparent)] opacity-80" />
+  const content = (
+    <>
+      <div className="relative h-44 overflow-hidden rounded-t-[11px] bg-surface sm:h-52">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,var(--accent),transparent_28%),linear-gradient(135deg,var(--surface),var(--card))] opacity-90" />
         <span className="absolute left-5 top-5 font-mono text-xs text-muted">
-          0{index + 1}
+          {String(index + 1).padStart(2, "0")}
         </span>
-        <div className="absolute inset-x-5 bottom-5 rounded-2xl border border-line bg-background/70 p-5 backdrop-blur-md">
-          <div className="mb-6 h-2 w-16 rounded-full bg-foreground/15" />
-          <div className="grid grid-cols-3 gap-3">
-            <div className="h-16 rounded-lg border border-line bg-surface" />
-            <div className="h-16 rounded-lg border border-line bg-surface" />
-            <div className="h-16 rounded-lg border border-line bg-surface" />
-          </div>
+        <div className="absolute inset-x-5 bottom-5 grid grid-cols-3 gap-2">
+          {[0, 1, 2].map((item) => (
+            <div
+              key={item}
+              className="h-12 rounded-md border border-border/80 bg-background/70 backdrop-blur-sm"
+            />
+          ))}
         </div>
       </div>
-      <div className="flex items-start justify-between gap-4 px-3 pb-3 pt-5">
-        <div>
+      <div className="p-5 sm:p-6">
+        <div className="flex items-start justify-between gap-4">
           <h3 className="text-xl font-semibold">{project.title}</h3>
-          <p className="mt-2 text-sm text-muted">{project.description}</p>
-          <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
-            {project.technologies.map((technology) => (
-              <li
-                key={technology}
-                className="rounded-full border border-line px-3 py-1 font-mono text-[11px] text-muted"
-              >
-                {technology}
-              </li>
-            ))}
-          </ul>
+          {project.href ? (
+            <ArrowUpRight className="size-5 shrink-0 text-accent" aria-hidden="true" />
+          ) : null}
         </div>
-        <span className="grid size-10 shrink-0 place-items-center rounded-full border border-line transition-colors group-hover:bg-foreground group-hover:text-background">
-          <ArrowUpRight size={16} />
-        </span>
+        <p className="mt-3 text-sm leading-6 text-muted">{project.description}</p>
+        {project.technologies.length > 0 ? (
+          <div className="mt-5 flex flex-wrap gap-2">
+            {project.technologies.map((technology) => (
+              <TechnologyBadge key={technology}>{technology}</TechnologyBadge>
+            ))}
+          </div>
+        ) : null}
       </div>
-    </article>
+    </>
+  );
+
+  return project.href ? (
+    <Card as="a" href={project.href} interactive className="overflow-hidden">
+      {content}
+    </Card>
+  ) : (
+    <Card interactive className="overflow-hidden">
+      {content}
+    </Card>
   );
 }
